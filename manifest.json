@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Navigator",
+  "version": "0.1.0",
+  "description": "Extract user questions and show them in a side panel on ChatGPT",
+  "content_scripts": [
+    {
+      "matches": ["https://chat.openai.com/*", 
+                  "https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
