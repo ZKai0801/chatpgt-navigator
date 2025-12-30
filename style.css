@@ -12,6 +12,71 @@
   z-index: 9999;
   font-family: system-ui, -apple-system, BlinkMacSystemFont;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  /* 添加过渡效果 */
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  /* 默认隐藏状态 */
+  transform: translateX(280px);
+  opacity: 0;
+}
+
+/* 显示状态 */
+#cgpt-question-panel.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* 悬停区域 - 右侧20px宽的区域 */
+#cgpt-question-panel-hover-area {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100vh;
+  z-index: 9998;
+  background: transparent;
+}
+
+/* 竖着的指示器bar */
+#cgpt-indicator-bar {
+  position: fixed;
+  top: 180px;
+  right: 15px;
+  width: 6px;
+  height: 120px;
+  background: linear-gradient(90deg, #666, #444);
+  border-radius: 3px 0 0 3px;
+  z-index: 9997;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: -2px 0 8px rgba(102, 102, 102, 0.3);
+  transform: translateY(-50%);
+}
+
+/* 指示器悬停效果 */
+#cgpt-indicator-bar:hover {
+  width: 8px;
+  background: linear-gradient(90deg, #777, #555);
+  box-shadow: -2px 0 12px rgba(102, 102, 102, 0.5);
+}
+
+/* 指示器上的文字标签 */
+#cgpt-indicator-bar::after {
+  content: "Navigator";
+  position: absolute;
+  left: -70px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  color: #666;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#cgpt-indicator-bar:hover::after {
+  opacity: 1;
 }
 
 #cgpt-question-panel h3 {
